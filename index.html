@@ -34,7 +34,7 @@
       font-size: 15.5px;
     }
 
-    /* Thanh điều hướng nhanh phía trên */
+    /* Thanh tiêu đề phía trên */
     .topbar {
       border-bottom: 1px solid var(--border);
       background: rgba(255, 255, 255, 0.96);
@@ -50,9 +50,6 @@
       padding: 14px 24px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
     }
 
     .site-brand {
@@ -60,23 +57,6 @@
       font-size: 1rem;
       color: var(--text-main);
       text-decoration: none;
-    }
-
-    .topnav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-    }
-
-    .topnav a {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 0.92rem;
-      font-weight: 500;
-    }
-
-    .topnav a:hover {
-      color: var(--accent);
     }
 
     /* Bố cục 2 cột chính */
@@ -190,7 +170,7 @@
     }
 
     .intro-text {
-      margin: 0 0 12px;
+      margin: 0;
     }
 
     .note-box {
@@ -199,7 +179,7 @@
       padding: 12px 16px;
       font-size: 0.94rem;
       color: var(--text-muted);
-      margin-top: 14px;
+      margin: 0 0 20px;
     }
 
     .note-box a {
@@ -217,7 +197,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin: 16px 0 28px;
+      margin: 0 0 28px;
     }
 
     .quick-nav a {
@@ -358,20 +338,6 @@
       border-top: 1px solid var(--border);
       font-size: 0.85rem;
       color: var(--text-muted);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    footer a {
-      color: var(--text-muted);
-      text-decoration: none;
-    }
-
-    footer a:hover {
-      color: var(--accent);
     }
 
     /* Giao diện trên điện thoại / màn hình nhỏ */
@@ -399,16 +365,10 @@
 </head>
 <body>
 
-  <!-- THANH MENU PHÍA TRÊN -->
+  <!-- THANH TIÊU ĐỀ PHÍA TRÊN -->
   <header class="topbar">
     <div class="topbar-inner">
       <a class="site-brand" href="#gioi-thieu">Nguyễn Lê Minh Đức</a>
-      <nav class="topnav">
-        <a href="#gioi-thieu">Giới thiệu</a>
-        <a href="#hk1-nam1">Kỳ 1 · Năm 1</a>
-        <a href="#hk2-nam1">Kỳ 2 · Năm 1</a>
-        <a href="#hk1-nam2">Kỳ 1 · Năm 2</a>
-      </nav>
     </div>
   </header>
 
@@ -417,7 +377,6 @@
     <!-- ================= CỘT TRÁI: THÔNG TIN CÁ NHÂN & BIO ================= -->
     <aside class="sidebar">
       <div class="avatar-wrap">
-        <!-- Tải ảnh đại diện tên avatar.jpg lên repo để tự động hiện ảnh -->
         <img
           src="avatar.jpg"
           alt="Nguyễn Lê Minh Đức"
@@ -457,14 +416,15 @@
         <p class="intro-text">
           Xin chào các bạn, mình là <strong>Nguyễn Lê Minh Đức</strong>, hiện đang theo học chuyên ngành Giải tích — chương trình Cử nhân Tài năng ngành Toán học, Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM. Mình đặc biệt yêu thích các lĩnh vực như <strong>PDEs</strong>, <strong>Vật lý toán</strong>, <strong>Real Analysis</strong> và <strong>Complex Analysis</strong>.
         </p>
-        <div class="note-box">
-          Trang này tổng hợp ghi chú lý thuyết, bài tập và lời giải đề thi các năm trước cho các học phần Toán đại cương do mình tự biên soạn bằng LaTeX. Nếu phát hiện lỗi chính tả hay sai sót trong lập luận, mình rất mong nhận được góp ý của các bạn qua <a href="mailto:nlmduc.hcmus@gmail.com">email</a>.
-        </div>
       </section>
 
       <!-- DANH SÁCH CÁC MÔN HỌC -->
       <section id="tai-lieu">
         <h2 class="section-title">Tài liệu theo môn học</h2>
+
+        <div class="note-box">
+          Trang này tổng hợp ghi chú lý thuyết, bài tập và lời giải đề thi các năm trước cho các học phần Toán đại cương do mình tự biên soạn bằng LaTeX. Nếu phát hiện lỗi chính tả hay sai sót trong lập luận, mình rất mong nhận được góp ý của các bạn qua <a href="mailto:nlmduc.hcmus@gmail.com">email</a>.
+        </div>
 
         <!-- Bảng chọn nhanh môn học -->
         <div class="quick-nav" aria-label="Chọn nhanh môn học">
@@ -488,7 +448,7 @@
         <article class="course-card" id="giai-tich-1a">
           <div class="course-header">
             <h3>Giải tích 1A</h3>
-            <span class="course-tag">Học phần đại cương kỳ 1 năm 1</span>
+            <span class="course-tag">Học phần đại cương</span>
           </div>
 
           <div class="course-group">
@@ -533,7 +493,7 @@
         <article class="course-card" id="vi-tich-phan-1a">
           <div class="course-header">
             <h3>Vi tích phân 1A</h3>
-            <span class="course-tag">Học phần đại cương kỳ 1 năm 1</span>
+            <span class="course-tag">Học phần đại cương</span>
           </div>
 
           <div class="course-group">
@@ -570,7 +530,7 @@
         <article class="course-card" id="dstt-1a">
           <div class="course-header">
             <h3>Đại số tuyến tính 1A</h3>
-            <span class="course-tag">Học phần đại cương kỳ 1 năm 1</span>
+            <span class="course-tag">Học phần đại cương</span>
           </div>
 
           <div class="course-group">
@@ -608,7 +568,7 @@
         <article class="course-card" id="trr-1a">
           <div class="course-header">
             <h3>Toán rời rạc 1A</h3>
-            <span class="course-tag">Học phần đại cương kỳ 1 năm 1</span>
+            <span class="course-tag">Học phần đại cương</span>
           </div>
 
           <div class="course-group">
@@ -667,7 +627,7 @@
         <article class="course-card" id="vi-tich-phan-2a">
           <div class="course-header">
             <h3>Vi tích phân 2A</h3>
-            <span class="course-tag">Học phần đại cương kỳ 2 năm 1</span>
+            <span class="course-tag">Học phần đại cương</span>
           </div>
 
           <div class="course-group">
@@ -720,7 +680,7 @@
         <article class="course-card" id="dstt-2a">
           <div class="course-header">
             <h3>Đại số tuyến tính 2A</h3>
-            <span class="course-tag">Học phần cơ sở ngành kỳ 2 năm 1</span>
+            <span class="course-tag">Học phần cơ sở ngành</span>
           </div>
 
           <div class="course-group">
@@ -756,7 +716,7 @@
         <article class="course-card" id="ptvp">
           <div class="course-header">
             <h3>Phương trình vi phân (tên cũ Giải tích 4A)</h3>
-            <span class="course-tag">Học phần đại cương kỳ 2 năm 1</span>
+            <span class="course-tag">Học phần đại cương</span>
           </div>
 
           <div class="course-group">
@@ -815,16 +775,15 @@
         <article class="course-card" id="giai-tich-2a">
           <div class="course-header">
             <h3>Giải tích 2A</h3>
-            <span class="course-tag">Học phần đại cương kỳ 1 năm 2</span>
+            <span class="course-tag">Học phần đại cương</span>
           </div>
 
           <div class="course-group">
             <h4 class="group-title">Lý thuyết</h4>
             <ul class="doc-list">
               <li>
-                <a href="https://drive.google.com/drive/folders/1HJxPwYCbwYgvm1bs0l5FkNfa_cY5ruaG" target="_blank" rel="noopener noreferrer">Thư mục Chép tay lý thuyết Giải tích 2A (2026–2027)</a>
-                <span class="badge badge-folder">Thư mục</span>
-                <span class="doc-meta"> — Vở lý thuyết từ tuần 1 đến tuần 7.</span>
+                <span>Chép tay lý thuyết Giải tích 2A (2026–2027)</span>
+                <span class="doc-meta"> <em>(sẽ cập nhật sau)</em> — Vở lý thuyết từ tuần 1 đến tuần 7.</span>
               </li>
             </ul>
           </div>
@@ -848,7 +807,7 @@
         <article class="course-card" id="giai-tich-3a">
           <div class="course-header">
             <h3>Giải tích 3A (Giải tích vectơ và tích phân bội)</h3>
-            <span class="course-tag">Học phần đại cương kỳ 1 năm 2</span>
+            <span class="course-tag">Học phần đại cương</span>
           </div>
 
           <div class="course-group">
@@ -893,7 +852,7 @@
         <article class="course-card" id="dai-so-dai-cuong">
           <div class="course-header">
             <h3>Đại số đại cương</h3>
-            <span class="course-tag">Học phần đại cương kỳ 1 năm 2</span>
+            <span class="course-tag">Học phần đại cương</span>
           </div>
 
           <div class="course-group">
@@ -927,7 +886,7 @@
         <article class="course-card" id="xac-suat">
           <div class="course-header">
             <h3>Xác suất (tên cũ Lý thuyết Độ đo và Xác suất)</h3>
-            <span class="course-tag">Học phần đại cương kỳ 1 năm 2</span>
+            <span class="course-tag">Học phần đại cương</span>
           </div>
 
           <div class="course-group">
@@ -960,8 +919,7 @@
       </section>
 
       <footer>
-        <span>&copy; 2026 Nguyễn Lê Minh Đức</span>
-        <a href="#gioi-thieu">Lên đầu trang &uarr;</a>
+        &copy; 2026 Nguyễn Lê Minh Đức
       </footer>
     </main>
 
