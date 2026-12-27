@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nguyễn Lê Minh Đức — Tài liệu Toán học</title>
+  <title>Nguyễn Lê Minh Đức</title>
   <style>
     :root {
       --text-main: #2d3748;
@@ -13,6 +13,8 @@
       --border: #e2e8f0;
       --bg-soft: #f8fafc;
       --badge-bg: #edf2f7;
+      --badge-folder-bg: #fef3c7;
+      --badge-folder-text: #92400e;
     }
 
     * {
@@ -36,6 +38,7 @@
     .topbar {
       border-bottom: 1px solid var(--border);
       background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(6px);
       position: sticky;
       top: 0;
       z-index: 100;
@@ -82,7 +85,7 @@
       margin: 36px auto 64px;
       padding: 0 24px;
       display: grid;
-      grid-template-columns: 250px minmax(0, 1fr);
+      grid-template-columns: 260px minmax(0, 1fr);
       gap: 48px;
       align-items: start;
     }
@@ -126,7 +129,7 @@
     .author-name {
       font-size: 1.25rem;
       font-weight: 700;
-      margin: 0 0 6px;
+      margin: 0 0 8px;
       line-height: 1.3;
     }
 
@@ -134,6 +137,7 @@
       font-size: 0.9rem;
       color: var(--text-muted);
       margin: 0 0 18px;
+      line-height: 1.55;
     }
 
     .author-links {
@@ -142,7 +146,7 @@
       margin: 0;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 10px;
       font-size: 0.9rem;
     }
 
@@ -151,6 +155,7 @@
       align-items: center;
       gap: 10px;
       color: var(--text-main);
+      word-break: break-word;
     }
 
     .author-links svg {
@@ -197,13 +202,69 @@
       margin-top: 14px;
     }
 
+    .note-box a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .note-box a:hover {
+      text-decoration: underline;
+    }
+
+    /* Thanh chọn nhanh các môn */
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 16px 0 28px;
+    }
+
+    .quick-nav a {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-main);
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .quick-nav a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: #ebf8ff;
+    }
+
+    /* Tiêu đề phân nhóm học kỳ */
+    .semester-heading {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 30px 0 14px;
+      scroll-margin-top: 78px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .semester-heading::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
     /* Khối từng môn học */
     .course-card {
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 22px 24px;
-      margin-bottom: 24px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
       background: #ffffff;
+      scroll-margin-top: 78px;
     }
 
     .course-header {
@@ -219,12 +280,12 @@
 
     .course-header h3 {
       margin: 0;
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       color: #1a202c;
     }
 
     .course-tag {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
       color: var(--accent);
       background: #ebf8ff;
@@ -241,7 +302,7 @@
     }
 
     .group-title {
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       font-weight: 700;
       color: var(--text-main);
       margin: 0 0 8px;
@@ -276,7 +337,7 @@
 
     .badge {
       display: inline-block;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 600;
       background: var(--badge-bg);
       color: #4a5568;
@@ -286,12 +347,31 @@
       vertical-align: middle;
     }
 
+    .badge-folder {
+      background: var(--badge-folder-bg);
+      color: var(--badge-folder-text);
+    }
+
     footer {
       margin-top: 48px;
       padding-top: 16px;
       border-top: 1px solid var(--border);
       font-size: 0.85rem;
       color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    footer a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: var(--accent);
     }
 
     /* Giao diện trên điện thoại / màn hình nhỏ */
@@ -319,15 +399,15 @@
 </head>
 <body>
 
-  <!-- THANH MENU PHÍA TRÊN (Khi thêm môn mới, thêm 1 thẻ <a> ở đây) -->
+  <!-- THANH MENU PHÍA TRÊN -->
   <header class="topbar">
     <div class="topbar-inner">
       <a class="site-brand" href="#gioi-thieu">Nguyễn Lê Minh Đức</a>
       <nav class="topnav">
         <a href="#gioi-thieu">Giới thiệu</a>
-        <a href="#giai-tich-1a">Giải tích 1A</a>
-        <a href="#giai-tich-2a">Giải tích 2A</a>
-        <a href="#vi-tich-phan-1a">Vi tích phân 1A</a>
+        <a href="#hk1-nam1">Kỳ 1 · Năm 1</a>
+        <a href="#hk2-nam1">Kỳ 2 · Năm 1</a>
+        <a href="#hk1-nam2">Kỳ 1 · Năm 2</a>
       </nav>
     </div>
   </header>
@@ -349,8 +429,7 @@
 
       <h1 class="author-name">Nguyễn Lê Minh Đức</h1>
       <p class="author-bio">
-        Honors Math Undergraduate (Cohort 2025)<br>
-        Mathematical Analysis
+        Sinh viên chuyên ngành Giải tích, chương trình Cử nhân tài năng ngành Toán học
       </p>
 
       <ul class="author-links">
@@ -360,19 +439,11 @@
         </li>
         <li>
           <svg viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zm-7 9.18V16l7 3.82L19 16v-3.82L12 16l-7-3.82z"/></svg>
-          <span>VNU-HCMUS</span>
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24"><path d="M3.9 12a5 5 0 0 1 5-5h4v2h-4a3 3 0 0 0 0 6h4v2h-4a5 5 0 0 1-5-5zm6.1 1h4v-2h-4v2zm5.1-6h-4v2h4a3 3 0 0 1 0 6h-4v2h4a5 5 0 0 0 0-10z"/></svg>
-          <a href="https://nglmduc.github.io/nlmduc/">Website</a>
+          <a href="https://hcmus.edu.vn/" target="_blank" rel="noopener noreferrer">VNU-HCMUS</a>
         </li>
         <li>
           <svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
-          <a href="mailto:ducwsq@gmail.com">Email</a>
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.02c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
-          <a href="https://github.com/nglmduc" target="_blank">GitHub</a>
+          <a href="mailto:nlmduc.hcmus@gmail.com">nlmduc.hcmus@gmail.com</a>
         </li>
       </ul>
     </aside>
@@ -384,131 +455,502 @@
       <section id="gioi-thieu">
         <h2 class="section-title">Giới thiệu</h2>
         <p class="intro-text">
-          Xin chào, mình là <strong>Nguyễn Lê Minh Đức</strong>, sinh viên chương trình Cử nhân Tài năng ngành Toán học (khóa 2025), Khoa Toán - Tin học, Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM. Hướng quan tâm chính của mình là <strong>Giải tích (Mathematical Analysis)</strong>.
+          Xin chào các bạn, mình là <strong>Nguyễn Lê Minh Đức</strong>, hiện đang theo học chuyên ngành Giải tích — chương trình Cử nhân Tài năng ngành Toán học, Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM. Mình đặc biệt yêu thích các lĩnh vực như <strong>PDEs</strong>, <strong>Vật lý toán</strong>, <strong>Real Analysis</strong> và <strong>Complex Analysis</strong>.
         </p>
         <div class="note-box">
-          Trang này tổng hợp ghi chú lý thuyết, bài tập và lời giải các đề thi năm trước do mình tự biên soạn bằng LaTeX. Nếu phát hiện lỗi sai chính tả hay lập luận, rất mong nhận được góp ý qua email.
+          Trang này tổng hợp ghi chú lý thuyết, bài tập và lời giải đề thi các năm trước cho các học phần Toán đại cương do mình tự biên soạn bằng LaTeX. Nếu phát hiện lỗi chính tả hay sai sót trong lập luận, mình rất mong nhận được góp ý của các bạn qua <a href="mailto:nlmduc.hcmus@gmail.com">email</a>.
         </div>
       </section>
 
       <!-- DANH SÁCH CÁC MÔN HỌC -->
-      <section>
+      <section id="tai-lieu">
         <h2 class="section-title">Tài liệu theo môn học</h2>
 
-        <!-- ========== MÔN 1: GIẢI TÍCH 1A ========== -->
+        <!-- Bảng chọn nhanh môn học -->
+        <div class="quick-nav" aria-label="Chọn nhanh môn học">
+          <a href="#giai-tich-1a">Giải tích 1A</a>
+          <a href="#vi-tich-phan-1a">Vi tích phân 1A</a>
+          <a href="#dstt-1a">ĐSTT 1A</a>
+          <a href="#trr-1a">Toán rời rạc 1A</a>
+          <a href="#vi-tich-phan-2a">Vi tích phân 2A</a>
+          <a href="#dstt-2a">ĐSTT 2A</a>
+          <a href="#ptvp">Phương trình vi phân</a>
+          <a href="#giai-tich-2a">Giải tích 2A</a>
+          <a href="#giai-tich-3a">Giải tích 3A</a>
+          <a href="#dai-so-dai-cuong">Đại số đại cương</a>
+          <a href="#xac-suat">Xác suất</a>
+        </div>
+
+        <!-- ==================== KỲ 1 NĂM 1 ==================== -->
+        <h3 class="semester-heading" id="hk1-nam1">Học kỳ 1 · Năm 1</h3>
+
+        <!-- MÔN 1: GIẢI TÍCH 1A -->
         <article class="course-card" id="giai-tich-1a">
           <div class="course-header">
             <h3>Giải tích 1A</h3>
-            <span class="course-tag">Học phần đại cương</span>
+            <span class="course-tag">Học phần đại cương kỳ 1 năm 1</span>
           </div>
 
           <div class="course-group">
-            <h4 class="group-title">1. Lý thuyết</h4>
+            <h4 class="group-title">Lý thuyết</h4>
             <ul class="doc-list">
               <li>
-                <a href="files/gt1a-ly-thuyet.pdf" target="_blank">Tóm tắt lý thuyết Giải tích 1A</a>
+                <a href="https://drive.google.com/file/d/1RU_61lWMCjMcN2zNKcI-LNV1r6YUqbKV/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Take-note lý thuyết Giải tích 1A</a>
                 <span class="badge">PDF</span>
-                <span class="doc-meta"> — Số thực, dãy số, giới hạn và tính liên tục.</span>
+                <span class="doc-meta"> — Tổng hợp ghi chú lý thuyết học phần Giải tích 1A.</span>
               </li>
             </ul>
           </div>
 
           <div class="course-group">
-            <h4 class="group-title">2. Bài tập</h4>
+            <h4 class="group-title">Đề thi các năm &amp; Lời giải</h4>
             <ul class="doc-list">
               <li>
-                <a href="files/gt1a-bai-tap.pdf" target="_blank">Tuyển tập bài tập &amp; hướng dẫn giải</a>
-                <span class="badge">PDF</span>
-              </li>
-            </ul>
-          </div>
-
-          <div class="course-group">
-            <h4 class="group-title">3. Đề thi các năm &amp; Lời giải</h4>
-            <ul class="doc-list">
-              <li>
-                <a href="files/gt1a-gk-2025-2026.pdf" target="_blank">Đề thi Giữa kỳ HK1 (2025–2026) — Kèm lời giải</a>
+                <a href="https://drive.google.com/file/d/12c0f7udYxFPQu_JH0h9ua0k4sLwuzyh2/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Đề thi Giữa kỳ HK1 (2025–2026) — Kèm lời giải</a>
                 <span class="badge">Lời giải</span>
               </li>
               <li>
-                <a href="files/gt1a-ck-2025-2026.pdf" target="_blank">Đề thi Cuối kỳ HK1 (2025–2026) — Kèm lời giải</a>
+                <a href="https://drive.google.com/file/d/191EeNQwru9E59GFMveGQpu9aGzmXD32Y/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Đề thi Giữa kỳ HK1 (2024–2025) — Kèm lời giải</a>
                 <span class="badge">Lời giải</span>
               </li>
-            </ul>
-          </div>
-        </article>
-
-        <!-- ========== MÔN 2: GIẢI TÍCH 2A ========== -->
-        <article class="course-card" id="giai-tich-2a">
-          <div class="course-header">
-            <h3>Giải tích 2A</h3>
-            <span class="course-tag">Giải tích hàm nhiều biến</span>
-          </div>
-
-          <div class="course-group">
-            <h4 class="group-title">1. Lý thuyết</h4>
-            <ul class="doc-list">
               <li>
-                <a href="files/gt2a-ly-thuyet.pdf" target="_blank">Ghi chú lý thuyết Giải tích 2A</a>
-                <span class="badge">PDF</span>
-                <span class="doc-meta"> — Không gian metric, ánh xạ liên tục, phép tính vi phân.</span>
+                <a href="https://drive.google.com/file/d/1Txzi5Jx2T0pTSKxs0O9YxMYY8uoIc5T4/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Đề thi Cuối kỳ HK1 (2024–2025) — Kèm lời giải</a>
+                <span class="badge">Lời giải</span>
               </li>
-            </ul>
-          </div>
-
-          <div class="course-group">
-            <h4 class="group-title">2. Bài tập</h4>
-            <ul class="doc-list">
               <li>
-                <a href="files/gt2a-bai-tap.pdf" target="_blank">Bài tập Giải tích 2A</a>
-                <span class="badge">PDF</span>
+                <a href="https://drive.google.com/file/d/126BHA1j8YESvuKg1WkC-ETdrdb8D0MP6/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Đề thi Cuối kỳ HK1 (2023–2024) — Kèm lời giải</a>
+                <span class="badge">Lời giải</span>
               </li>
-            </ul>
-          </div>
-
-          <div class="course-group">
-            <h4 class="group-title">3. Đề thi các năm &amp; Lời giải</h4>
-            <ul class="doc-list">
               <li>
-                <a href="files/gt2a-de-thi-loi-giai.pdf" target="_blank">Tổng hợp đề thi &amp; lời giải tham khảo</a>
+                <a href="https://drive.google.com/file/d/1D2x8eHZLzvGjHWjB4C3QWzkn1D_iJ3vk/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Đề thi Cuối kỳ HK1 (2022–2023) — Kèm lời giải</a>
                 <span class="badge">Lời giải</span>
               </li>
             </ul>
           </div>
         </article>
 
-        <!-- ========== MÔN 3: VI TÍCH PHÂN 1A ========== -->
+        <!-- MÔN 2: VI TÍCH PHÂN 1A -->
         <article class="course-card" id="vi-tich-phan-1a">
           <div class="course-header">
             <h3>Vi tích phân 1A</h3>
-            <span class="course-tag">MTH00011</span>
+            <span class="course-tag">Học phần đại cương kỳ 1 năm 1</span>
           </div>
 
           <div class="course-group">
-            <h4 class="group-title">1. Lý thuyết</h4>
+            <h4 class="group-title">Lý thuyết</h4>
             <ul class="doc-list">
               <li>
-                <a href="files/vtp1a-ly-thuyet.pdf" target="_blank">Tóm tắt công thức &amp; định lý trọng tâm</a>
+                <a href="https://drive.google.com/file/d/12pVQaJ0YEYIt3o4UGrcHUtUzMtpZ3xat/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Take-note lý thuyết Vi tích phân 1A</a>
+                <span class="badge">PDF</span>
+                <span class="doc-meta"> — Tổng hợp ghi chú lý thuyết học phần Vi tích phân 1A.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="course-group">
+            <h4 class="group-title">Đề thi các năm &amp; Lời giải</h4>
+            <ul class="doc-list">
+              <li>
+                <a href="https://drive.google.com/file/d/1H6MvyB7g6SYX9lT8K_VoMzZe9h4A_JA5/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Đề thi Cuối kỳ HK1 (2024–2025) — Kèm lời giải</a>
+                <span class="badge">Lời giải</span>
+              </li>
+              <li>
+                <a href="https://drive.google.com/file/d/1W_9nNf70xsq3zdF_PmN4SZYKCWJ47xkS/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Đề thi Cuối kỳ HK1 (2023–2024) — Kèm lời giải</a>
+                <span class="badge">Lời giải</span>
+              </li>
+              <li>
+                <a href="https://drive.google.com/file/d/10ThFECQPVwtYCEr_8UVZ22O6YliRes2Q/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Đề thi Cuối kỳ HK1 (2022–2023) — Kèm lời giải</a>
+                <span class="badge">Lời giải</span>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- MÔN 3: ĐẠI SỐ TUYẾN TÍNH 1A -->
+        <article class="course-card" id="dstt-1a">
+          <div class="course-header">
+            <h3>Đại số tuyến tính 1A</h3>
+            <span class="course-tag">Học phần đại cương kỳ 1 năm 1</span>
+          </div>
+
+          <div class="course-group">
+            <h4 class="group-title">Đề thi các năm &amp; Lời giải</h4>
+            <ul class="doc-list">
+              <li>
+                <a href="https://drive.google.com/file/d/1bkDbvejjYOkhkrqzVJB0V0abezBKBIgl/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Ôn tập Giữa kỳ ĐSTT 1A (2025–2026)</a>
+                <span class="badge">Ôn tập</span>
+              </li>
+              <li>
+                <a href="https://drive.google.com/file/d/1IEwrmCsUaYWjKpRUGx4cx5ZpEmBs8Tyi/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Đề thi Giữa kỳ ĐSTT 1A (2024–2025) — Kèm lời giải</a>
+                <span class="badge">Lời giải</span>
+              </li>
+              <li>
+                <a href="https://drive.google.com/file/d/1AQIiW_ugfw84areIvkhFPdCR7M7wajQu/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Đề thi Cuối kỳ ĐSTT 1A (2024–2025) — Kèm lời giải</a>
+                <span class="badge">Lời giải</span>
+              </li>
+              <li>
+                <a href="https://drive.google.com/file/d/1ZuLj7Nf2o7nK9Lha-F9jJwrkHO2JwNM4/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Đề thi Cuối kỳ ĐSTT 1A (2023–2024) — Kèm lời giải</a>
+                <span class="badge">Lời giải</span>
+              </li>
+              <li>
+                <a href="https://drive.google.com/file/d/1CBF5a33keJQiFTv44iGtRwB-kObhLxVh/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Đề thi Cuối kỳ ĐSTT 1A (2022–2023) — Kèm lời giải</a>
+                <span class="badge">Lời giải</span>
+              </li>
+              <li>
+                <a href="https://drive.google.com/file/d/1uovakpZExTJRxrby1Q7LHw43VA9d_fmI/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Đề thi Cuối kỳ ĐSTT 1A (2020–2021) — Kèm lời giải</a>
+                <span class="badge">Lời giải</span>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- MÔN 4: TOÁN RỜI RẠC 1A -->
+        <article class="course-card" id="trr-1a">
+          <div class="course-header">
+            <h3>Toán rời rạc 1A</h3>
+            <span class="course-tag">Học phần đại cương kỳ 1 năm 1</span>
+          </div>
+
+          <div class="course-group">
+            <h4 class="group-title">Bài tập</h4>
+            <ul class="doc-list">
+              <li>
+                <a href="https://drive.google.com/file/d/1N4i0PsyheLSYAjeqbg6HK16DXokzjJxB/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Bài tập giải phương trình đồng dư</a>
+                <span class="badge">Bài tập</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="course-group">
+            <h4 class="group-title">Đề thi các năm &amp; Lời giải</h4>
+            <ul class="doc-list">
+              <li>
+                <a href="https://drive.google.com/file/d/1gJPkEilO6JitvX8AOBG-osWwDD11TK03/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Đề thi Giữa kỳ TRR 1A (2024–2025) — Kèm lời giải</a>
+                <span class="badge">Lời giải</span>
+              </li>
+              <li>
+                <a href="https://drive.google.com/file/d/1uxHDan-YAD9OKC4P2gw3dtfA4-65MeHy/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Đề thi Giữa kỳ TRR (KDL, 2024–2025) — Kèm lời giải</a>
+                <span class="badge">Lời giải</span>
+              </li>
+              <li>
+                <a href="https://drive.google.com/file/d/126hK-4di5mHSwrxQkwOS8SxMCYlYx06g/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Đề thi Giữa kỳ TRR 1A (2023–2024) — Kèm lời giải</a>
+                <span class="badge">Lời giải</span>
+              </li>
+              <li>
+                <a href="https://drive.google.com/file/d/1qCVffmXBKAjzcDjXdjPUQKp9y8_Dec0v/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Đề thi Cuối kỳ TRR 1A (2024–2025) — Kèm lời giải</a>
+                <span class="badge">Lời giải</span>
+              </li>
+              <li>
+                <a href="https://drive.google.com/file/d/1dyAUkYGM2LntnN3pbMw6_YB3s63si81j/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Đề thi Cuối kỳ TRR (2024–2025) — Kèm lời giải</a>
+                <span class="badge">Lời giải</span>
+              </li>
+              <li>
+                <a href="https://drive.google.com/file/d/1njFsdR1XfU9DToYJMq8WB64TOynu_P7L/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Đề thi Cuối kỳ TRR 1A (2023–2024) — Kèm lời giải</a>
+                <span class="badge">Lời giải</span>
+              </li>
+              <li>
+                <a href="https://drive.google.com/file/d/1xgrGKvOXL2sTCMAin20O7jaBCwq3IKJf/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Đề thi Cuối kỳ TRR (2023–2024) — Kèm lời giải</a>
+                <span class="badge">Lời giải</span>
+              </li>
+              <li>
+                <a href="https://drive.google.com/file/d/1iWYEoV22HlU2aAUi12le1DYb0K5u4uCB/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Đề thi Cuối kỳ TRR (2021–2022) — Kèm lời giải</a>
+                <span class="badge">Lời giải</span>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- ==================== KỲ 2 NĂM 1 ==================== -->
+        <h3 class="semester-heading" id="hk2-nam1">Học kỳ 2 · Năm 1</h3>
+
+        <!-- MÔN 5: VI TÍCH PHÂN 2A -->
+        <article class="course-card" id="vi-tich-phan-2a">
+          <div class="course-header">
+            <h3>Vi tích phân 2A</h3>
+            <span class="course-tag">Học phần đại cương kỳ 2 năm 1</span>
+          </div>
+
+          <div class="course-group">
+            <h4 class="group-title">Lý thuyết</h4>
+            <ul class="doc-list">
+              <li>
+                <a href="https://drive.google.com/drive/folders/1RhbNz3G5cjlhBk4gDgcdYIytYK1co1HR" target="_blank" rel="noopener noreferrer">Thư mục Chép tay lý thuyết VTP 2A (2025–2026)</a>
+                <span class="badge badge-folder">Thư mục</span>
+                <span class="doc-meta"> — Ghi chú lý thuyết chép tay theo từng tuần.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="course-group">
+            <h4 class="group-title">Đề thi các năm &amp; Lời giải</h4>
+            <ul class="doc-list">
+              <li>
+                <a href="https://drive.google.com/file/d/18MTMs-VbUNZoI073vmhri55x7d8T4rpx/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Đề thi Cuối kỳ VTP 2A (Bài tập 25TTH1TN, 2025–2026) — Kèm lời giải</a>
+                <span class="badge">Lời giải</span>
+              </li>
+              <li>
+                <a href="https://drive.google.com/file/d/1D0ENx5h5zAOw7Gi-wYVMc_9IFJ9R-DaO/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Đề thi Cuối kỳ VTP 2A (2024–2025) — Kèm lời giải</a>
+                <span class="badge">Lời giải</span>
+              </li>
+              <li>
+                <a href="https://drive.google.com/file/d/1Re7EOzX6Xo5TKGsFXZUKQTmbcy6knbF8/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Đề thi Cuối kỳ VTP 2A (2023–2024) — Kèm lời giải</a>
+                <span class="badge">Lời giải</span>
+              </li>
+              <li>
+                <a href="https://drive.google.com/file/d/1bQat21Px3tl8R9WjRnBSjAS3obHJIIYV/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Đề thi Cuối kỳ VTP 2A (2022–2023) — Kèm lời giải</a>
+                <span class="badge">Lời giải</span>
+              </li>
+              <li>
+                <a href="https://drive.google.com/file/d/1xWN_42elJUCHOyG9kS-q3cFIKRoKwgYh/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Đề thi Cuối kỳ VTP 2A (2021–2022) — Kèm lời giải</a>
+                <span class="badge">Lời giải</span>
+              </li>
+              <li>
+                <a href="https://drive.google.com/file/d/1fxQ2c6fyZ-_v1x0q-NCHSMNoEsZPOTod/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Đề thi Cuối kỳ VTP 2A (2019–2020) — Kèm lời giải</a>
+                <span class="badge">Lời giải</span>
+              </li>
+              <li>
+                <a href="https://drive.google.com/file/d/1fKPvcDXLlGJHIXAZ9a3GUVUtQoWb97W-/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Đề thi Cuối kỳ VTP 2A (2018–2019) — Kèm lời giải</a>
+                <span class="badge">Lời giải</span>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- MÔN 6: ĐẠI SỐ TUYẾN TÍNH 2A -->
+        <article class="course-card" id="dstt-2a">
+          <div class="course-header">
+            <h3>Đại số tuyến tính 2A</h3>
+            <span class="course-tag">Học phần cơ sở ngành kỳ 2 năm 1</span>
+          </div>
+
+          <div class="course-group">
+            <h4 class="group-title">Lý thuyết</h4>
+            <ul class="doc-list">
+              <li>
+                <a href="https://drive.google.com/file/d/1QFrMPco8DAU5J6-ymXbbnCrMNpNpcwbh/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Ôn tập Phân tích suy biến (SVD)</a>
                 <span class="badge">PDF</span>
               </li>
             </ul>
           </div>
 
           <div class="course-group">
-            <h4 class="group-title">2. Bài tập</h4>
+            <h4 class="group-title">Đề thi các năm &amp; Lời giải</h4>
             <ul class="doc-list">
               <li>
-                <a href="files/vtp1a-bai-tap.pdf" target="_blank">Bài tập tự luyện có đáp án</a>
-                <span class="badge">PDF</span>
+                <a href="https://drive.google.com/file/d/1yxWitOD7rlsyNL2TKJFruDNiVkXcW1jR/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Đề thi Giữa kỳ ĐSTT 2A (2024–2025) — Kèm lời giải</a>
+                <span class="badge">Lời giải</span>
+              </li>
+              <li>
+                <a href="https://drive.google.com/file/d/1ZtiH3IqDSxMkEGCwloqNkIsC8v7dQb0L/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Đề thi Giữa kỳ ĐSTT 2A (2023–2024) — Kèm lời giải</a>
+                <span class="badge">Lời giải</span>
+              </li>
+              <li>
+                <a href="https://drive.google.com/file/d/1oQiO7fpIgLQizsMYvG9iItq1f9x3A0O5/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Đề thi Cuối kỳ ĐSTT 2A (2023–2025) — Kèm lời giải</a>
+                <span class="badge">Lời giải</span>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- MÔN 7: PHƯƠNG TRÌNH VI PHÂN -->
+        <article class="course-card" id="ptvp">
+          <div class="course-header">
+            <h3>Phương trình vi phân (tên cũ Giải tích 4A)</h3>
+            <span class="course-tag">Học phần đại cương kỳ 2 năm 1</span>
+          </div>
+
+          <div class="course-group">
+            <h4 class="group-title">Lý thuyết</h4>
+            <ul class="doc-list">
+              <li>
+                <a href="https://drive.google.com/drive/folders/1U2Ax0uVwVpiDMjvSUBZ9TNkPskpNFxWt" target="_blank" rel="noopener noreferrer">Thư mục Chép tay lý thuyết PTVP (2025–2026)</a>
+                <span class="badge badge-folder">Thư mục</span>
+                <span class="doc-meta"> — Ghi chú lý thuyết chép tay theo từng tuần.</span>
               </li>
             </ul>
           </div>
 
           <div class="course-group">
-            <h4 class="group-title">3. Đề thi các năm &amp; Lời giải</h4>
+            <h4 class="group-title">Bài tập</h4>
             <ul class="doc-list">
               <li>
-                <a href="files/vtp1a-ck-2025-2026.pdf" target="_blank">Lời giải đề thi Cuối kỳ HK1 (2025–2026)</a>
+                <a href="https://drive.google.com/drive/folders/1SH7pC3deeJAvuDiqQXLHV5rnY0hPYGog" target="_blank" rel="noopener noreferrer">Thư mục Bài tập PTVP (2025–2026)</a>
+                <span class="badge badge-folder">Thư mục</span>
+                <span class="doc-meta"> — Bài tập theo từng tuần.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="course-group">
+            <h4 class="group-title">Đề thi các năm &amp; Lời giải</h4>
+            <ul class="doc-list">
+              <li>
+                <a href="https://drive.google.com/file/d/1xEpSBjhHrIznWxLPnX6fDznkabb-UGAv/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Đề thi Cuối kỳ PTVP (2024–2025) — Kèm lời giải</a>
+                <span class="badge">Lời giải</span>
+              </li>
+              <li>
+                <a href="https://drive.google.com/file/d/1Lw3ZEmV3mPCZRJRSRhfGi-0NZzoCeMaB/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Đề thi Cuối kỳ PTVP (2023–2024) — Kèm lời giải</a>
+                <span class="badge">Lời giải</span>
+              </li>
+              <li>
+                <a href="https://drive.google.com/file/d/1D2jbAvkeM681qQ4TLkHC-trvFE05BOpi/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Đề thi Cuối kỳ GT4A (2023–2024) — Kèm lời giải</a>
+                <span class="badge">Lời giải</span>
+              </li>
+              <li>
+                <a href="https://drive.google.com/file/d/1CiA1lstG-M0_qdWbIU3scvRJDOgS1JCg/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Đề thi Cuối kỳ GT4A (2022–2023) — Kèm lời giải</a>
+                <span class="badge">Lời giải</span>
+              </li>
+              <li>
+                <a href="https://drive.google.com/file/d/15aCP-rp7CQ4CuKOqkjSCDco92X1cCwXd/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Đề thi Cuối kỳ GT4A (2021–2022) — Kèm lời giải</a>
+                <span class="badge">Lời giải</span>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- ==================== KỲ 1 NĂM 2 ==================== -->
+        <h3 class="semester-heading" id="hk1-nam2">Học kỳ 1 · Năm 2</h3>
+
+        <!-- MÔN 8: GIẢI TÍCH 2A -->
+        <article class="course-card" id="giai-tich-2a">
+          <div class="course-header">
+            <h3>Giải tích 2A</h3>
+            <span class="course-tag">Học phần đại cương kỳ 1 năm 2</span>
+          </div>
+
+          <div class="course-group">
+            <h4 class="group-title">Lý thuyết</h4>
+            <ul class="doc-list">
+              <li>
+                <a href="https://drive.google.com/drive/folders/1HJxPwYCbwYgvm1bs0l5FkNfa_cY5ruaG" target="_blank" rel="noopener noreferrer">Thư mục Chép tay lý thuyết Giải tích 2A (2026–2027)</a>
+                <span class="badge badge-folder">Thư mục</span>
+                <span class="doc-meta"> — Vở lý thuyết từ tuần 1 đến tuần 7.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="course-group">
+            <h4 class="group-title">Đề thi các năm &amp; Lời giải</h4>
+            <ul class="doc-list">
+              <li>
+                <a href="https://drive.google.com/file/d/1Zhl6bugMnGfc6IEEcbsz1MNSNm_WjG81/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Đề thi Giữa kỳ Giải tích 2A (2025–2026) — Kèm lời giải</a>
+                <span class="badge">Lời giải</span>
+              </li>
+              <li>
+                <a href="https://drive.google.com/file/d/1YwNMz1Cu-foljUij8VCe5Vnx3Qjf2vSt/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Đề thi Giữa kỳ Giải tích 2A (2024–2025) — Kèm lời giải</a>
+                <span class="badge">Lời giải</span>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- MÔN 9: GIẢI TÍCH 3A -->
+        <article class="course-card" id="giai-tich-3a">
+          <div class="course-header">
+            <h3>Giải tích 3A (Giải tích vectơ và tích phân bội)</h3>
+            <span class="course-tag">Học phần đại cương kỳ 1 năm 2</span>
+          </div>
+
+          <div class="course-group">
+            <h4 class="group-title">Lý thuyết</h4>
+            <ul class="doc-list">
+              <li>
+                <a href="https://drive.google.com/file/d/1y1g8BIOWYcdaIKf838Y0NeVZwdLKjjBF/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Tài liệu giấy ôn thi Giữa kỳ Giải tích 3A (2026–2027)</a>
+                <span class="badge">PDF</span>
+                <span class="doc-meta"> — Tóm tắt kiến thức dùng cho kỳ thi giữa học kỳ.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="course-group">
+            <h4 class="group-title">Đề thi các năm &amp; Lời giải</h4>
+            <ul class="doc-list">
+              <li>
+                <a href="https://drive.google.com/file/d/1CDmpApTCZN_OT3fqgAXb1YkNgkbi4H9A/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Đề thi Giữa kỳ Giải tích 3A (2026–2027)</a>
+                <span class="badge">Đề thi</span>
+              </li>
+              <li>
+                <a href="https://drive.google.com/file/d/1H4jpa8lVvikNhCaHkopQdvkQXkZMqETk/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Đề thi Giữa kỳ Giải tích 3A (2025–2026) — Kèm lời giải</a>
+                <span class="badge">Lời giải</span>
+              </li>
+              <li>
+                <a href="https://drive.google.com/file/d/1sWBXdDxJ4z-lVaG2ENz3QDCGviTzn8bs/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Đề thi Giữa kỳ Giải tích 3A (2024–2025) — Kèm lời giải</a>
+                <span class="badge">Lời giải</span>
+              </li>
+              <li>
+                <a href="https://drive.google.com/file/d/15bzI9uL_X4T80IrGkt3IbsTsF5Sxfb-d/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Đề thi Giữa kỳ Giải tích 3A (2023–2024) — Kèm lời giải</a>
+                <span class="badge">Lời giải</span>
+              </li>
+              <li>
+                <a href="https://drive.google.com/file/d/1wqyeD3TyBTjyQ-kr03QMVN5hyWSSR6L-/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Đề thi Giữa kỳ Giải tích 3A (2022–2023) — Kèm lời giải</a>
+                <span class="badge">Lời giải</span>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- MÔN 10: ĐẠI SỐ ĐẠI CƯƠNG -->
+        <article class="course-card" id="dai-so-dai-cuong">
+          <div class="course-header">
+            <h3>Đại số đại cương</h3>
+            <span class="course-tag">Học phần đại cương kỳ 1 năm 2</span>
+          </div>
+
+          <div class="course-group">
+            <h4 class="group-title">Đề thi các năm &amp; Lời giải</h4>
+            <ul class="doc-list">
+              <li>
+                <a href="https://drive.google.com/file/d/1jVPjhaQddSi1XYtByGtBe8IUem2kKWlQ/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Đề ôn thi Giữa kỳ Đại số đại cương (2026–2027) — Kèm lời giải</a>
+                <span class="badge">Lời giải</span>
+              </li>
+              <li>
+                <a href="https://drive.google.com/file/d/1ScHOpz0HZDLffFbaPTH99Jic_ca-1unA/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Đề thi Giữa kỳ Đại số đại cương (2025–2026) — Kèm lời giải</a>
+                <span class="badge">Lời giải</span>
+              </li>
+              <li>
+                <a href="https://drive.google.com/file/d/14uUU6R3lTLkWmSJ7MCOzqXCcDGWjG71s/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Đề thi Giữa kỳ Đại số đại cương (2024–2025) — Kèm lời giải</a>
+                <span class="badge">Lời giải</span>
+              </li>
+              <li>
+                <a href="https://drive.google.com/file/d/1n9jPB8LsV3sgosGZHBlnvOQhfoUYOTQV/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Đề thi Giữa kỳ Đại số đại cương (2022–2023) — Kèm lời giải</a>
+                <span class="badge">Lời giải</span>
+              </li>
+              <li>
+                <a href="https://drive.google.com/file/d/1rYYrh8FWwlt1M3N578ColJH8-Y2WkemK/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Đề thi Giữa kỳ Đại số đại cương (2021–2022) — Kèm lời giải</a>
+                <span class="badge">Lời giải</span>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- MÔN 11: XÁC SUẤT -->
+        <article class="course-card" id="xac-suat">
+          <div class="course-header">
+            <h3>Xác suất (tên cũ Lý thuyết Độ đo và Xác suất)</h3>
+            <span class="course-tag">Học phần đại cương kỳ 1 năm 2</span>
+          </div>
+
+          <div class="course-group">
+            <h4 class="group-title">Đề thi các năm &amp; Lời giải</h4>
+            <ul class="doc-list">
+              <li>
+                <a href="https://drive.google.com/file/d/1tHoziXXyjDdOZvzt2ddWmMaGHBcf8bY0/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Đề thi Giữa kỳ Xác suất (2025–2026) — Kèm lời giải</a>
+                <span class="badge">Lời giải</span>
+              </li>
+              <li>
+                <a href="https://drive.google.com/file/d/1HrQyuoxPJ-LztHIgDHsSiEMw1wilCsT1/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Đề thi Giữa kỳ Xác suất (2024–2025) — Kèm lời giải</a>
+                <span class="badge">Lời giải</span>
+              </li>
+              <li>
+                <a href="https://drive.google.com/file/d/1WsVGlEqQpQfB-KBNK6lfE-8iRQaoNCZ7/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Đề thi Giữa kỳ Xác suất (2023–2024) — Kèm lời giải</a>
+                <span class="badge">Lời giải</span>
+              </li>
+              <li>
+                <a href="https://drive.google.com/file/d/1jJ--RLgPL9mLIA5IYC3OGvlQwhIqwjrN/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Đề thi Giữa kỳ Xác suất (2022–2023) — Kèm lời giải</a>
+                <span class="badge">Lời giải</span>
+              </li>
+              <li>
+                <a href="https://drive.google.com/file/d/1ZXeWtdjw95Dw08isKdS4S0VouOfidA6O/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Tổng hợp giải đề Giữa kỳ Xác suất (2016–2021)</a>
                 <span class="badge">Lời giải</span>
               </li>
             </ul>
@@ -518,7 +960,8 @@
       </section>
 
       <footer>
-        &copy; 2026 Nguyễn Lê Minh Đức · Hosted on GitHub Pages
+        <span>&copy; 2026 Nguyễn Lê Minh Đức</span>
+        <a href="#gioi-thieu">Lên đầu trang &uarr;</a>
       </footer>
     </main>
 
